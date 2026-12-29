@@ -1,0 +1,44 @@
+name: Android build and tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build debug APK and run unit tests
+        run: ./gradlew --no-daemon --stacktrace assembleDebug testDebugUnitTest
+      - name: Verify APK signature
+        run: '"$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/outputs/apk/debug/A7c2PhotoTrans-debug.apk'
+      - name: Save test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            build/reports/tests/testDebugUnitTest/
+            build/test-results/testDebugUnitTest/
+          if-no-files-found: error
+      - name: Save debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlphaWifi-debug
+          path: build/outputs/apk/debug/A7c2PhotoTrans-debug.apk
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+AlphaWifi uses portions of AlphaPro by NevermindZZT and contributors.
+https://github.com/NevermindZZT/AlphaPro/tree/c4cc4d83936aa73128c1719cb65f06d075622712
+Apache License 2.0 (see AlphaPro-LICENSE.txt).
+Included under vendor/core: Bluetooth and PTP Kotlin sources and tests.
+PtpPhotoDownloader retains only the stream routine.
+SonyBleGattManager.kt and SonyBleScanner.kt import the host resource class.

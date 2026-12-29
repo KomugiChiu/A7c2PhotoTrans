@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+    id 'org.jetbrains.kotlin.android' version '2.1.20'
+}
+
+android {
+    namespace 'tw.komugi.alphawifi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'tw.komugi.alphawifi'
+        minSdk 29
+        targetSdk 35
+        versionCode 5
+        versionName '0.5'
+    }
+    sourceSets.main.java.srcDirs += ['vendor/core/ptp/src/main/java', 'vendor/core/bluetooth/src/main/java']
+    sourceSets.test.java.srcDirs += ["vendor/core/ptp/src/test/java", "vendor/core/bluetooth/src/test/java"]
+    sourceSets.main.assets.srcDirs += ["vendor/licenses"]
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+    implementation 'com.github.mwiede:jsch:2.28.10'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    testImplementation 'junit:junit:4.13.2'
+}
